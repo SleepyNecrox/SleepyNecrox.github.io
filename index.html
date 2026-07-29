@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-  <title>Lorenzo Valeda | Game Designer</title>
+  <title>Lorenzo Valeda | Game Designer | QA Tester</title>
   <style>
     
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,8 +50,6 @@
       justify-content: center;
       width: 2.2rem;
       height: 2.2rem;
-      border: 2px solid #ffffff;
-      border-radius: 4px;
       color: #ffffff;
       font-size: 1.2rem;
     }
@@ -198,6 +196,30 @@
       color: #eee;
     }
 
+    .tab-button,
+    .project-tab-button {
+      flex: 1;
+      padding: 0.75rem;
+      background: #111;
+      color: #999;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 5px solid #1c1c1c;
+    }
+
+    .tab-button.active,
+    .project-tab-button.active {
+      background: #1c1c1c;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .project-tab-content {
+      margin-top: 1rem;
+    }
+    
+
     .card {
       border: 1px solid #333;
       padding: 1rem;
@@ -284,19 +306,63 @@
       border-radius: 8px;
     }
 
+    .slideshow {
+        position: relative;
+        max-width: 600px;
+        margin: 2rem auto;
+    }
+
+    .slide {
+        display: none;
+        width: 100%;
+        border-radius: 10px;
+        border: 2px solid #333;
+    }
+
+    .slide.active {
+        display: block;
+    }
+
+    .slide-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,.6);
+        color: white;
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 24px;
+        transition: background .2s;
+    }
+
+    .slide-btn:hover {
+        background: rgba(0,0,0,.9);
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
 
     .about-me {
-      background: #111;
       padding: 1rem 1rem;
-      margin-top: 4rem;
+      margin-top: 3rem;
       border-top: 2px solid #333;
       color: #ddd;
     }
     
     .about-me h2 {
       font-size: 1.75rem;
-      margin-bottom: 0.5rem;
       color: #fff;
+      margin: 0 0 0.5rem 0;
+      padding-top: 0;
     }
     
     .about-me p {
@@ -407,7 +473,7 @@
     <header>
       <div class="header-left">
         <h1>Lorenzo Miguel L. Valeda</h1>
-        <p>Game Designer - Makati City, Philippines</p>
+        <p>Game Designer | QA Tester | Unity Developer - Makati City, Philippines</p>
       </div>
       <div class="header-right">
         <nav class="social-links">
@@ -422,56 +488,73 @@
     <section class="hero">
       <img src="https://i.imgur.com/t4umio3.jpeg">
       <p class="hero-text">
-        Hello! My name is Lorenzo. I love making games, baking cookies, and overdosing on coffee. Experienced in Game Design, Quality Assurance, and Unity Game Development. My goal is to grow my skills and create fun experiences for players!
+        Hello! My name is Lorenzo, I love making games, baking cookies, and overdosing on coffee. Experienced in Game Design, Quality Assurance, and Unity Game Development. My goal is to make cool games, grow my skills and create fun experiences for players!
       </p>
     </section>
 
-    <section class="projects">
-      <h2>Unity Projects</h2>
-      <div class="projects-grid">
+<section class="projects-section">
 
-        <div class="project-item">
-          <a href="https://store.steampowered.com/app/2251220/High_Times__DatingCooking_Sim/" target="_blank">
-            <img src="https://i.imgur.com/9wEdKXU.gif" alt="Bobby Gameplay" loading="lazy">
-            <div class="overlay">High Times (2026)</div>
-          </a>
-        </div>
+  <div class="tabs">
+    <button class="project-tab-button  active" data-projecttab="personal"> Personal Projects </button>
+    <button class="project-tab-button" data-projecttab="commercial"> Studio Projects </button>
+  </div>
 
-        <div class="project-item">
-          <a href="marine-watch.html" target="_blank">
-            <img src="https://i.imgur.com/YhN5ggo.gif" alt="Marine Watch Gameplay" loading="lazy">
-            <div class="overlay">Marine Watch: Diving For Diversity (2026)</div>
-          </a>
-        </div>
+  <!-- Commercial -->
+  <div class="project-tab-content" id="commercial" style="display:none;">
+    <div class="projects-grid">
 
-        <div class="project-item">
-          <a href="hinari.html" class="project-item" target="_blank">
-            <img src="https://i.imgur.com/m6dlIjB.gif" alt="Hinari Gameplay" loading="lazy">
-            <div class="overlay">Hinari The Nine Tailed Fox (2025)</div>
-          </a>
-        </div>
+      <div class="project-item">
+        <a href="https://store.steampowered.com/app/2251220/High_Times__DatingCooking_Sim/" target="_blank">
+          <img src="https://i.imgur.com/9wEdKXU.gif">
+          <div class="overlay">High Times (2026)</div>
+        </a>
+      </div>
 
-        <div class="project-item">
-          <a href="mitsu.html" class="project-item" target="_blank">
-            <img src="https://i.imgur.com/uBp1PFW.gif" alt="Mitsu Gameplay" loading="lazy">
-            <div class="overlay">Mitsu's Cat Cafe (2025)</div>
-          </a>
-        </div>
+    </div>
+  </div>
 
-        <div class="project-item">
-          <a href="ant.html" class="project-item" target="_blank">
-            <img src="https://i.imgur.com/Afc3nhu.gif" alt="Ant Gameplay" loading="lazy">
-            <div class="overlay">Ant Colony Defense (2024)</div>
-          </a>
-        </div>
+  <!-- Personal -->
+  <div class="project-tab-content" id="personal">
+    <div class="projects-grid">
 
-        <div class="project-item">
-          <a href="shadows.html" class="project-item" target="_blank">
-            <img src="https://i.imgur.com/BwKVNtN.gif" alt="Shadows Gameplay" loading="lazy">
-            <div class="overlay">Shadows of The Plague (2024)</div>
-          </a>
-        </div>
-    </section>
+      <div class="project-item">
+        <a href="marine-watch.html" target="_blank">
+          <img src="https://i.imgur.com/YhN5ggo.gif">
+          <div class="overlay">Marine Watch (2026)</div>
+        </a>
+      </div>
+
+      <div class="project-item">
+        <a href="hinari.html" target="_blank">
+          <img src="https://i.imgur.com/m6dlIjB.gif">
+          <div class="overlay">Hinari the Nine Tailed Fox (2025)</div>
+        </a>
+      </div>
+
+      <div class="project-item">
+        <a href="mitsu.html" target="_blank">
+          <img src="https://i.imgur.com/uBp1PFW.gif">
+          <div class="overlay">Mitsu's Cat Cafe (2025)</div>
+        </a>
+      </div>
+
+      <div class="project-item">
+        <a href="ant.html" target="_blank">
+          <img src="https://i.imgur.com/Afc3nhu.gif">
+          <div class="overlay">Ant Colony Defense (2024)</div>
+        </a>
+      </div>
+
+      <div class="project-item">
+        <a href="shadows.html" target="_blank">
+          <img src="https://i.imgur.com/BwKVNtN.gif">
+          <div class="overlay">Shadows of the Plague (2024)</div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
 
     <div class ="skills">
     <h2>Technical Skills</h2>
@@ -492,18 +575,16 @@
 
         </nav>
       </div>
-    </header>
 
-    <section class="work-education-section">
-  <h2 style="color: #fff; margin-bottom: 1rem;">Experience</h2>
+<section class="work-education-section">
 
-  <div class="tabs">
-    <button class="tab-button active" data-tab="education">Education</button>
-    <button class="tab-button" data-tab="work">Work</button>
-  </div>
+<div class="tabs">
+    <button class="tab-button active" data-tab="work">Work Experience</button>
+    <button class="tab-button" data-tab="education">Education</button>
+</div>
 
   <!-- === EDUCATION === -->
-  <div class="tab-content" id="education">
+  <div class="tab-content" id="education" style="display: none;">
     <div class="card">
       <div class="card-header">
         <img src="https://i.imgur.com/utx7hrJ.jpeg" alt="iACADEMY Logo" loading="lazy"/>
@@ -516,7 +597,7 @@
       <ul>
         <li>Awarded Dean's List Honors for 8 Semesters</li>
         <li>Cumulative GWA of 1.25</li>
-        <li>Varsity LoL player and Team Captain for Elix Fidi Esports</li>
+        <li>Ex-Varsity LoL player and Team Captain for Elix Fidi Esports</li>
       </ul>
     </div>
 
@@ -537,8 +618,22 @@
   </div>
 
   <!-- === WORK === -->
-  <div class="tab-content" id="work" style="display: none;">
+  <div class="tab-content" id="work">
     <div class="card">
+      <div class="card-header">
+        <img src="https://pbs.twimg.com/profile_images/941686882999685120/D7NFAWS6_400x400.jpg" alt="YYM Logo" loading="lazy"/>
+        <div>
+          <strong>Amber Studio Philippines</strong><br />
+          <span>Junior Quality Assurance Tester</span>
+          <p>July 2026 - Present</p>
+        </div>
+      </div>
+      <ul> 
+
+      </ul>
+    </div>
+
+        <div class="card">
       <div class="card-header">
         <img src="https://i.imgur.com/8I8GDS6.png" alt="YYM Logo" loading="lazy"/>
         <div>
@@ -572,7 +667,21 @@
     });
   </script>
 
+  <script>
+    // Project tabs
+    const projectTabs = document.querySelectorAll(".project-tab-button");
+    const projectContents = document.querySelectorAll(".project-tab-content");
 
+    projectTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        projectTabs.forEach(t => t.classList.remove("active"));
+        projectContents.forEach(c => c.style.display = "none");
+
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.projecttab).style.display = "block";
+      });
+    });
+  </script>
 
     <!-- === Art Showcase Section
     <section class="art-showcase">
@@ -654,25 +763,74 @@
     </script>
   </div>  === -->
 
-  <footer class="about-me">
+<footer class="about-me">
   <h2>About Me</h2>
+
   <p>
-    Hello! My name is Lorenzo, I am a 21 year old, fourth year student studying Game Development at iACADEMY Makati. I am also an Indie Game Developer that participates in game jam events. My goal is to learn and improve my skills as best as I possibly can! In order to deliver memorable and enjoyable games for players...
-    <br>
-    <br>
-    "Game Development is like gameplay. Load your save and try again."
-    <br>
-    - John Romero (Doom Guy)
+    Hello! My name is Lorenzo, I am a fresh graduate in BS-EMC Game Development at iACADEMY Makati. I am also an Indie Game Developer that participates in game jam events, though I am currently working on my first commercial steam game. My goal is to learn and improve my skills as best as I possibly can to create memorable and enjoyable games for players.
   </p>
 
-    <h2>Contact Me</h2>
-  <p>
-    📞 (+63)9690377431
+  <!-- ==== <div class="slideshow">
+
+    <button class="slide-btn prev">&#10094;</button>
+
+    <img class="slide active" src="https://i.imgur.com/s2BMPb4.png" alt="Photo 1">
+
+
+    <button class="slide-btn next">&#10095;</button>
+
+  </div> === -->
+
+  <p style="margin-top:1.5rem;">
+    "Game Development is like gameplay. Load your save and try again."
     <br>
-    📧 lorenzovaleda01@gmail.com
+    <strong>- John Romero (Doom Guy)</strong>
+  </p>
+
+  <h2 style="margin-top:2.5rem;">Contact Me</h2>
+
+  <p>
+    lorenzovaleda01@gmail.com
   </p>
 </footer>
 
+  <script>
+    const slides = document.querySelectorAll(".slide");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+
+        slides.forEach(slide => slide.classList.remove("active"));
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+    }
+
+    document.querySelector(".next").addEventListener("click", () =>
+     {
+        showSlide(currentSlide + 1);
+    });
+
+    document.querySelector(".prev").addEventListener("click", () => 
+    {
+        showSlide(currentSlide - 1);
+    });
+
+    setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 4000);
+  </script>
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
